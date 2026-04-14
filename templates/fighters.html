@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+  <h1>Fighters</h1>
+  <table>
+    <thead>
+      <tr><th>Name</th><th>Rank</th><th>W</th><th>L</th></tr>
+    </thead>
+    <tbody>
+      {% for f in fighters %}
+      <tr>
+        <td>{{ f.name }}</td>
+        <td>{{ f.rank }}</td>
+        <td>{{ f.wins }}</td>
+        <td>{{ f.losses }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

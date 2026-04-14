@@ -45,3 +45,26 @@ h1 {
   margin: 0 auto;
   padding: 2rem 1.5rem;
 }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+th, td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+th {
+  color: var(--text-dim);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+tr:hover td { background: rgba(255,255,255,0.03); }
+
+a:hover { color: var(--red); }
