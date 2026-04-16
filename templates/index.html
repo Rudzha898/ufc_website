@@ -1,7 +1,95 @@
 {% extends "base.html" %}
+{% block title %}Sākums{% endblock %}
+
 {% block content %}
-<div class="container">
-  <h1>UFC Rankings</h1>
-  <p>Welcome to UFC Fighter Rankings.</p>
-</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-noise"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Oficiālās rangu tabulas</p>
+    <h1 class="hero-title">OKTOGONA<br><span class="hero-red">VALDNIEKI</span></h1>
+    <p class="hero-sub">Aktuālie UFC cīkstonu rangi pa svara kategorijām</p>
+    <div class="hero-actions">
+      <a href="{{ url_for('fighters') }}" class="btn btn-primary">Skatīt cīkstoņus</a>
+      <a href="{{ url_for('divisions') }}" class="btn btn-ghost">Svara kategorijas</a>
+    </div>
+  </div>
+  <div class="hero-hexes" aria-hidden="true">
+    {% for i in range(9) %}<div class="hex"></div>{% endfor %}
+  </div>
+</section>
+
+<!-- STAT STRIP -->
+<section class="stat-strip">
+  <div class="stat-item">
+    <span class="stat-n">{{ stats.total_fighters }}</span>
+    <span class="stat-l">Cīkstoni</span>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <span class="stat-n">{{ stats.total_divisions }}</span>
+    <span class="stat-l">Svara kategorijas</span>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <span class="stat-n">{{ stats.total_wins }}</span>
+    <span class="stat-l">Kopējās uzvaras</span>
+  </div>
+</section>
+
+<!-- CHAMPIONS GRID -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Čempioni</h2>
+      <span class="section-line"></span>
+    </div>
+    <div class="champs-grid">
+      {% for c in champions %}
+      <div class="champ-card">
+        <div class="champ-badge">Čempions</div>
+        <div class="champ-division">{{ c.division }}</div>
+        <div class="champ-name">{{ c.name }}</div>
+        <div class="champ-meta">
+          <span class="flag-nat">{{ c.nationality }}</span>
+          <span class="record-pill">{{ c.wins }}–{{ c.losses }}–{{ c.draws }}</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- RECENT RESULTS -->
+<section class="section section-dark">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Pēdējie cīņu rezultāti</h2>
+      <a href="{{ url_for('events') }}" class="section-more">Visi notikumi →</a>
+    </div>
+    <div class="results-list">
+      {% for r in recent %}
+      <div class="result-row">
+        <div class="result-event">
+          <span class="result-event-name">{{ r.event_name }}</span>
+          <span class="result-date">{{ r.event_date }}</span>
+        </div>
+        <div class="result-matchup">
+          <span class="result-f {% if r.winner == r.f1 %}result-winner{% endif %}">{{ r.f1 }}</span>
+          <span class="result-vs">VS</span>
+          <span class="result-f {% if r.winner == r.f2 %}result-winner{% endif %}">{{ r.f2 }}</span>
+        </div>
+        <div class="result-method">
+          <span class="method-badge">{{ r.method }}</span>
+        </div>
+      </div>
+      {% else %}
+      <p class="empty-msg">Nav rezultātu.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
 {% endblock %}

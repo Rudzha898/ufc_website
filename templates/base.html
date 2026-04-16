@@ -1,16 +1,53 @@
 <!DOCTYPE html>
 <html lang="lv">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>UFC Rankings</title>
-  <link rel="stylesheet" href="/static/css/style.css">
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}UFC Rankings{% endblock %} — UFC Rankings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+  {% block extra_head %}{% endblock %}
 </head>
 <body>
-<nav>
-  <a href="/">Home</a>
-  <a href="/fighters">Fighters</a>
-</nav>
-{% block content %}{% endblock %}
+
+  <!-- ── NAV ── -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="{{ url_for('index') }}" class="nav-brand">
+        <span class="brand-ufc">UFC</span>
+        <span class="brand-text">Rankings</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="{{ url_for('index') }}"     class="nav-link {% if request.endpoint=='index' %}active{% endif %}">Sākums</a></li>
+        <li><a href="{{ url_for('fighters') }}"  class="nav-link {% if 'fighter' in request.endpoint %}active{% endif %}">Cīkstoni</a></li>
+        <li><a href="{{ url_for('divisions') }}" class="nav-link {% if request.endpoint=='divisions' %}active{% endif %}">Svara Kategorijas</a></li>
+        <li><a href="{{ url_for('events') }}"    class="nav-link {% if 'event' in request.endpoint %}active{% endif %}">Notikumi</a></li>
+        <li><a href="{{ url_for('fighter_new') }}" class="nav-btn">+ Pievienot</a></li>
+      </ul>
+    </div>
+  </nav>
+
+
+  <!-- ── PAGE CONTENT ── -->
+  <main>{% block content %}{% endblock %}</main>
+
+  <!-- ── FOOTER ── -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-ufc">UFC</span>
+        <span class="brand-text">Rankings</span>
+      </div>
+      <p class="footer-desc">Rights reserved by Rūdis Sondors</p>
+      <div class="footer-links">
+        <a href="{{ url_for('fighters') }}">Cīkstoni</a>
+        <a href="{{ url_for('divisions') }}">Kategorijas</a>
+        <a href="{{ url_for('events') }}">Notikumi</a>
+      </div>
+    </div>
+  </footer>
+
+  {% block extra_js %}{% endblock %}
 </body>
 </html>
