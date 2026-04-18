@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}{% if fighter %}Rediģēt{{ else }}Jauns cīkstonis{% endif %}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <a href="{{ url_for('fighters') }}" class="back-link">← Cīkstoni</a>
+    <h1 class="page-title">
+      {% if fighter %}Rediģēt: {{ fighter.name }}{% else %}Pievienot jaunu cīkstoni{% endif %}
+    </h1>
+  </div>
+</div>
+
+<div class="container section">
+  <div class="form-card">
+    <form method="post" class="fighter-form" novalidate>
+
+      <div class="form-grid">
+
+        <div class="form-group form-group-wide">
+          <label class="form-label" for="name">Vārds Uzvārds *</label>
+          <input id="name" name="name" type="text" class="form-input"
+                 value="{{ fighter.name if fighter else '' }}"
+                 placeholder="Piemēram: Jon Jones" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="division_id">Svara kategorija *</label>
+          <select id="division_id" name="division_id" class="form-input form-select" required>
+            {% for d in divisions %}
+            <option value="{{ d.id }}"
+              {% if fighter and fighter.division_id == d.id %}selected{% endif %}>
+              {{ d.name }} ({{ d.weight_limit }} lbs)
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="rank">Rangs</label>
+          <input id="rank" name="rank" type="text" class="form-input"
+                 value="{{ fighter.rank if fighter else '' }}"
+                 placeholder="#1, Champion, #NR …" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="wins">Uzvaras</label>
+          <input id="wins" name="wins" type="number" min="0" class="form-input"
+                 value="{{ fighter.wins if fighter else 0 }}" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="losses">Zaudējumi</label>
+          <input id="losses" name="losses" type="number" min="0" class="form-input"
+                 value="{{ fighter.losses if fighter else 0 }}" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="draws">Neizšķirti</label>
+          <input id="draws" name="draws" type="number" min="0" class="form-input"
+                 value="{{ fighter.draws if fighter else 0 }}" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="nationality">Nacionālitāte</label>
+          <input id="nationality" name="nationality" type="text" class="form-input"
+                 value="{{ fighter.nationality if fighter else '' }}"
+                 placeholder="Piemēram: American" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="age">Vecums</label>
+          <input id="age" name="age" type="number" min="18" max="60" class="form-input"
+                 value="{{ fighter.age if fighter else '' }}" placeholder="Gadi" />
+        </div>
+
+      </div>
+
+      <div class="form-footer">
+        <a href="{{ url_for('fighters') }}" class="btn btn-ghost">Atcelt</a>
+        <button type="submit" class="btn btn-primary">
+          {% if fighter %}💾 Saglabāt izmaiņas{% else %}✅ Pievienot cīkstoni{% endif %}
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>
+{% endblock %}

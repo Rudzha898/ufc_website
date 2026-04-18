@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}404 – Nav atrasts{% endblock %}
+{% block content %}
+<div style="text-align:center;padding:8rem 2rem;">
+  <div style="font-family:'Bebas Neue',sans-serif;font-size:10rem;color:var(--red);line-height:1;text-shadow:0 0 60px var(--red-glow);">404</div>
+  <p style="font-family:'Barlow Condensed',sans-serif;font-size:1.5rem;letter-spacing:4px;text-transform:uppercase;color:var(--text-dim);margin:1rem 0 2rem;">Lapa nav atrasta</p>
+  <a href="{{ url_for('index') }}" class="btn btn-primary">← Uz sākumu</a>
+</div>
+{% endblock %}

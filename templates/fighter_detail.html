@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}{{ fighter.name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <a href="{{ url_for('fighters') }}" class="back-link">← Cīkstoni</a>
+    <h1 class="page-title">{{ fighter.name }}</h1>
+    <p class="page-sub">{{ fighter.division_name }} · {{ fighter.weight_limit }} lbs</p>
+  </div>
+</div>
+
+<div class="container section">
+  <div class="profile-grid">
+
+    <!-- LEFT: stats -->
+    <div class="profile-card">
+      <div class="profile-rank">
+        {% if fighter.rank == 'Champion' or 'Interim' in fighter.rank %}
+          <span class="badge badge-gold badge-lg">{{ fighter.rank }}</span>
+        {% else %}
+          <span class="badge badge-grey badge-lg">{{ fighter.rank }}</span>
+        {% endif %}
+      </div>
+
+      <div class="profile-record">
+        <div class="rec-block win">
+          <span class="rec-n">{{ fighter.wins }}</span>
+          <span class="rec-l">Uzvaras</span>
+        </div>
+        <div class="rec-sep">–</div>
+        <div class="rec-block loss">
+          <span class="rec-n">{{ fighter.losses }}</span>
+          <span class="rec-l">Zaudējumi</span>
+        </div>
+        <div class="rec-sep">–</div>
+        <div class="rec-block draw">
+          <span class="rec-n">{{ fighter.draws }}</span>
+          <span class="rec-l">Neizšķirti</span>
+        </div>
+      </div>
+
+      {% set total = fighter.wins + fighter.losses + fighter.draws %}
+      {% if total > 0 %}
+      <div class="profile-pct">
+        <div class="pct-bar pct-bar-lg">
+          <div class="pct-fill" style="width:{{ (fighter.wins/total*100)|round(1) }}%"></div>
+        </div>
+        <span class="pct-txt">{{ (fighter.wins/total*100)|round(1) }}% Win Rate</span>
+      </div>
+      {% endif %}
+
+      <dl class="profile-meta">
+        {% if fighter.nationality %}
+        <dt>Nacionālitāte</dt><dd>{{ fighter.nationality }}</dd>
+        {% endif %}
+        {% if fighter.age %}
+        <dt>Vecums</dt><dd>{{ fighter.age }} gadi</dd>
+        {% endif %}
+        <dt>Svara kategorija</dt><dd>{{ fighter.division_name }}</dd>
+        <dt>Svara limits</dt><dd>{{ fighter.weight_limit }} lbs</dd>
+      </dl>
+
+      <div class="profile-actions">
+        <a href="{{ url_for('fighter_edit', fid=fighter.id) }}" class="btn btn-primary btn-sm">Rediģēt</a>
+        <form method="post" action="{{ url_for('fighter_delete', fid=fighter.id) }}"
+              onsubmit="return confirm('Dzēst {{ fighter.name }}?')">
+          <button type="submit" class="btn btn-danger btn-sm">Dzēst</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- RIGHT: fight history -->
+    <div class="profile-fights">
+      <h2 class="section-title" style="font-size:1.4rem;margin-bottom:1.2rem">Cīņu vēsture</h2>
+      {% if fights %}
+      <div class="fight-history">
+        {% for fight in fights %}
+        <div class="fight-row fight-{{ fight.result|lower }}">
+          <div class="fight-result-badge {{ fight.result|lower }}">{{ fight.result }}</div>
+          <div class="fight-info">
+            <div class="fight-opponent">vs. {{ fight.opponent }}</div>
+            <div class="fight-meta">{{ fight.event_name }} &middot; {{ fight.event_date }}</div>
+          </div>
+          <div class="fight-method">
+            <span class="method-badge">{{ fight.method }}</span>
+            <span class="fight-round">R{{ fight.round }} · {{ fight.time }}</span>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="empty-msg">Nav ierakstītu cīņu.</p>
+      {% endif %}
+    </div>
+
+  </div>
+</div>
+{% endblock %}

@@ -1,21 +1,95 @@
 {% extends "base.html" %}
+{% block title %}Cīkstoni{% endblock %}
+
 {% block content %}
-<div class="container">
-  <h1>Fighters</h1>
-  <table>
-    <thead>
-      <tr><th>Name</th><th>Rank</th><th>W</th><th>L</th></tr>
-    </thead>
-    <tbody>
-      {% for f in fighters %}
-      <tr>
-        <td>{{ f.name }}</td>
-        <td>{{ f.rank }}</td>
-        <td>{{ f.wins }}</td>
-        <td>{{ f.losses }}</td>
-      </tr>
+<div class="page-header">
+  <div class="container">
+    <h1 class="page-title">Cīkstoni</h1>
+    <p class="page-sub">{{ fighters|length }} cīkstoni datubāzē</p>
+  </div>
+</div>
+
+<div class="container section">
+
+  <!-- Controls -->
+  <div class="controls-row">
+    <form method="get" class="search-form">
+      <div class="search-wrap">
+        <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input name="q" value="{{ search }}" class="search-input" placeholder="Meklēt cīkstoni…" />
+        {% if active_div %}<input type="hidden" name="division" value="{{ active_div }}"/>{% endif %}
+      </div>
+    </form>
+    <div class="div-filters">
+      <a href="{{ url_for('fighters') }}" class="filter-btn {% if not active_div %}active{% endif %}">Visas</a>
+      {% for d in divisions %}
+      <a href="{{ url_for('fighters', division=d.id, q=search) }}"
+         class="filter-btn {% if active_div == d.id %}active{% endif %}">{{ d.name }}</a>
       {% endfor %}
-    </tbody>
-  </table>
+    </div>
+    <a href="{{ url_for('fighter_new') }}" class="btn btn-primary btn-sm">+ Pievienot</a>
+  </div>
+
+  <!-- Table -->
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Rangs</th>
+          <th>Vārds</th>
+          <th>Kategorija</th>
+          <th>Uzv.</th>
+          <th>Zaud.</th>
+          <th>Neizšk.</th>
+          <th>Win %</th>
+          <th>Nacionālitāte</th>
+          <th>Darbības</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for f in fighters %}
+        {% set total = f.wins + f.losses + f.draws %}
+        {% set wpct  = ((f.wins / total * 100)|round(1)) if total > 0 else 0 %}
+        <tr class="{% if f.rank == 'Champion' or 'Interim' in f.rank %}row-champ{% endif %}">
+          <td>
+            {% if f.rank == 'Champion' %}
+              <span class="badge badge-gold">{{ f.rank }}</span>
+            {% elif 'Interim' in f.rank %}
+              <span class="badge badge-gold-dim">{{ f.rank }}</span>
+            {% else %}
+              <span class="badge badge-grey">{{ f.rank }}</span>
+            {% endif %}
+          </td>
+          <td><a href="{{ url_for('fighter_detail', fid=f.id) }}" class="fighter-link">{{ f.name }}</a></td>
+          <td class="dim-text">{{ f.division_name }}</td>
+          <td class="win-val">{{ f.wins }}</td>
+          <td class="loss-val">{{ f.losses }}</td>
+          <td class="dim-text">{{ f.draws }}</td>
+          <td>
+            <div class="pct-wrap">
+              <div class="pct-bar"><div class="pct-fill" style="width:{{ wpct }}%"></div></div>
+              <span class="pct-txt">{{ wpct }}%</span>
+            </div>
+          </td>
+          <td class="dim-text">{{ f.nationality or '–' }}</td>
+          <td>
+            <div class="action-btns">
+              <a href="{{ url_for('fighter_detail', fid=f.id) }}" class="act-btn act-view" title="Skatīt">👁</a>
+              <a href="{{ url_for('fighter_edit',   fid=f.id) }}" class="act-btn act-edit" title="Rediģēt">✏️</a>
+              <form method="post" action="{{ url_for('fighter_delete', fid=f.id) }}"
+                    onsubmit="return confirm('Dzēst {{ f.name }}?')">
+                <button type="submit" class="act-btn act-del" title="Dzēst">🗑</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="9" class="empty-cell">Nav cīkstonu, kas atbilstu meklējumam.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
 </div>
 {% endblock %}

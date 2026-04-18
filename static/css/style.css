@@ -76,3 +76,42 @@ table { width: 100%; border-collapse: collapse; }
 th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); text-align: left; }
 th { color: var(--text-dim); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; }
 tr:hover td { background: rgba(255,255,255,0.03); }
+
+.badge {
+  display: inline-block; padding: 0.2rem 0.6rem;
+  border-radius: 4px; font-size: 0.72rem;
+  font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+}
+.badge-champion { background: rgba(200,169,81,0.15); color: var(--gold); border: 1px solid var(--gold); }
+.badge-ranked   { background: rgba(213,0,50,0.12);   color: var(--red);  border: 1px solid var(--red-dark); }
+.badge-win      { background: rgba(74,222,128,0.12); color: var(--win); }
+.badge-loss     { background: rgba(248,113,113,0.12); color: var(--loss); }
+
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.btn {
+  display: inline-block; padding: 0.55rem 1.2rem;
+  border-radius: 4px; font-size: 0.8rem;
+  font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
+  cursor: pointer; border: none; transition: opacity 0.2s;
+}
+.btn:hover { opacity: 0.85; }
+.btn-red  { background: var(--red); color: #fff; }
+.btn-ghost { background: transparent; color: var(--text-dim); border: 1px solid var(--border); }
+
+.form-group { margin-bottom: 1rem; }
+.form-group label { display: block; font-size: 0.78rem; color: var(--text-dim); margin-bottom: 0.35rem; text-transform: uppercase; letter-spacing: 1px; }
+.form-group input,
+.form-group select {
+  width: 100%; padding: 0.6rem 0.85rem;
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 4px; color: var(--text); font-size: 0.9rem;
+}
+.form-group input:focus,
+.form-group select:focus { outline: none; border-color: var(--red); }
