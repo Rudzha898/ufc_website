@@ -115,3 +115,41 @@ tr:hover td { background: rgba(255,255,255,0.03); }
 }
 .form-group input:focus,
 .form-group select:focus { outline: none; border-color: var(--red); }
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.division-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  transition: border-color 0.2s;
+}
+
+.division-card:hover { border-color: var(--red); }
+
+.division-card h3 { font-size: 1rem; margin-bottom: 0.4rem; }
+
+.division-weight {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.event-row {
+  display: flex; align-items: center;
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--border);
+  gap: 1rem;
+}
+
+.event-date {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  min-width: 90px;
+}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Notikumi{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <h1 class="page-title">UFC Notikumi</h1>
+    <p class="page-sub">{{ events|length }} notikumi datubāzē</p>
+  </div>
+</div>
+
+<div class="container section">
+  <div class="events-grid">
+    {% for e in events %}
+    <a href="{{ url_for('event_detail', eid=e.id) }}" class="event-card">
+      <div class="event-date">{{ e.event_date }}</div>
+      <div class="event-name">{{ e.name }}</div>
+      <div class="event-location">📍 {{ e.location }}</div>
+      <div class="event-fights">{{ e.fight_count }} cīņas</div>
+    </a>
+    {% else %}
+    <p class="empty-msg">Nav notikumu.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{{ event.name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <a href="{{ url_for('events') }}" class="back-link">← Notikumi</a>
+    <h1 class="page-title">{{ event.name }}</h1>
+    <p class="page-sub">📍 {{ event.location }} &nbsp;·&nbsp; {{ event.event_date }}</p>
+  </div>
+</div>
+
+<div class="container section">
+  <h2 class="section-title" style="margin-bottom:1.5rem">Cīņu karte</h2>
+  {% if fights %}
+  <div class="fight-card-list">
+    {% for f in fights %}
+    <div class="fcard">
+      <div class="fcard-fighters">
+        <span class="fcard-name {% if f.winner == f.fighter1 %}fcard-winner{% endif %}">{{ f.fighter1 }}</span>
+        <span class="fcard-vs">VS</span>
+        <span class="fcard-name {% if f.winner == f.fighter2 %}fcard-winner{% endif %}">{{ f.fighter2 }}</span>
+      </div>
+      <div class="fcard-result">
+        {% if f.winner %}
+          <span class="fcard-winner-label">Uzvarētājs: <strong>{{ f.winner }}</strong></span>
+        {% else %}
+          <span class="fcard-winner-label">Neizšķirts</span>
+        {% endif %}
+        <span class="method-badge">{{ f.method }}</span>
+        <span class="fight-round">R{{ f.round }} &middot; {{ f.time }}</span>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty-msg">Nav cīņu datu šim notikumam.</p>
+  {% endif %}
+</div>
+{% endblock %}

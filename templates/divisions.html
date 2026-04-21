@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Svara Kategorijas{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <h1 class="page-title">Svara Kategorijas</h1>
+    <p class="page-sub">{{ divisions|length }} kategorijas</p>
+  </div>
+</div>
+
+<div class="container section">
+  <div class="divisions-grid">
+    {% for d in divisions %}
+    <div class="div-card">
+      <div class="div-weight">{{ d.weight_limit }} <span>lbs</span></div>
+      <div class="div-name">{{ d.name }}</div>
+      <div class="div-desc">{{ d.description }}</div>
+      <div class="div-footer">
+        <div class="div-stats">
+          <span class="div-stat"><strong>{{ d.fighter_count }}</strong> cīkstoni</span>
+          {% if d.champion %}
+          <span class="div-champ">🏆 {{ d.champion }}</span>
+          {% endif %}
+        </div>
+        <a href="{{ url_for('fighters', division=d.id) }}" class="btn btn-ghost btn-sm">Skatīt →</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
